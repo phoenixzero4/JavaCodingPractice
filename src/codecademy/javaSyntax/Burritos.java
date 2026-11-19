@@ -47,4 +47,10 @@ public class Burritoes {
 
     return budget != 0;
   }
+
+  public static int getBurritosSold(int lastOrderNumber){
+    int totalBurritosSold = 0;
+    
+    return totalBurritosSold;
+  }
 }
