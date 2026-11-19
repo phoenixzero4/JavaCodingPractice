@@ -6,39 +6,36 @@ Given a string s consisting of words and spaces, return the length of the last w
 A word is a maximal substring consisting of non-space characters only.
  */
 
-public class LengthOfLastWord
-	{
+public class LengthOfLastWord {
 
-		public static int lengthOfLastWord2( String s )
-			{
+  public static int lengthOfLastWord2( String s ) {
 
-				String[] array = s.split(" ");
-				String string = array[array.length - 1].trim();
+    String[] array = s.split( " " );
+    String string = array[array.length - 1].trim();
 
-				return string.length();
-			}
+    return string.length();
+  }
 
-		// Runs a little faster and does not create an unnecessary array
-		public static int lengthOfLastWord( String s )
-			{
+  static void main( String[] args ) {
 
-				int i = s.length() - 1;
-				int length = 0;
+    String s = "fly     me to  the  moon     ";
+    System.out.println( lengthOfLastWord( s ) );
+  }
 
-				while ( i >= 0 && s.charAt(i) == ' ' ) i--;
+  // Runs a little faster and does not create an unnecessary array
+  public static int lengthOfLastWord( String s ) {
 
-				while ( i >= 0 && s.charAt(i) != ' ' )
-					{
-						length++;
-						i--;
-					}
-				return length;
-			}
+    int i = s.length() - 1;
+    int length = 0;
 
-		static void main( String[] args )
-			{
+    while ( i >= 0 && s.charAt( i ) == ' ' ) {
+      i--;
+    }
 
-				String s = "fly     me to  the  moon     ";
-				System.out.println(lengthOfLastWord(s));
-			}
-	}
+    while ( i >= 0 && s.charAt( i ) != ' ' ) {
+      length++;
+      i--;
+    }
+    return length;
+  }
+}

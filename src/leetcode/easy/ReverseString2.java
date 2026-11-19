@@ -123,6 +123,4 @@ If there are < than 2k but >= to k characters, reverse the first k characters an
     return result;
   }
 
-
-
 }

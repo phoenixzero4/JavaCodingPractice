@@ -5,72 +5,77 @@ import java.util.List;
 
 public class AddTwoNumbers {
 
-    static class ListNode {
-        int val;
-        ListNode next;
+  public static void main( String[] args ) {
 
-        ListNode() {}
+    ListNode l1 = new ListNode( 2, new ListNode( 4, new ListNode( 3 ) ) );
+    ListNode l2 = new ListNode( 5, new ListNode( 6, new ListNode( 4 ) ) );
 
-        ListNode(int val) {
-            this.val = val;
-        }
+    ListNode result = addTwoNumbers( l1, l2 );
 
-        ListNode(int val, ListNode next) {
-            this.val = val;
-            this.next = next;
-        }
+    printList( result );
+  }
+
+  public static ListNode addTwoNumbers( ListNode l1, ListNode l2 ) {
+
+    ListNode dummyHead = new ListNode( 0 );
+    ListNode current = dummyHead;
+
+    int carry = 0;
+
+    while ( l1 != null || l2 != null || carry != 0 ) {
+      int x = 0;
+      int y = 0;
+
+      if ( l1 != null ) {
+        x = l1.val;
+        l1 = l1.next;
+      }
+
+      if ( l2 != null ) {
+        y = l2.val;
+        l2 = l2.next;
+      }
+
+      int sum = x + y + carry;
+      carry = sum / 10;
+
+      current.next = new ListNode( sum % 10 );
+      current = current.next;
     }
 
-    public static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode dummyHead = new ListNode(0);
-        ListNode current = dummyHead;
+    return dummyHead.next;
+  }
 
-        int carry = 0;
+  public static void printList( ListNode node ) {
 
-        while (l1 != null || l2 != null || carry != 0) {
-            int x = 0;
-            int y = 0;
+    while ( node != null ) {
+      System.out.print( node.val );
 
-            if (l1 != null) {
-                x = l1.val;
-                l1 = l1.next;
-            }
+      if ( node.next != null ) {
+        System.out.print( " -> " );
+      }
 
-            if (l2 != null) {
-                y = l2.val;
-                l2 = l2.next;
-            }
-
-            int sum = x + y + carry;
-            carry = sum / 10;
-
-            current.next = new ListNode(sum % 10);
-            current = current.next;
-        }
-
-        return dummyHead.next;
+      node = node.next;
     }
 
-    public static void printList(ListNode node) {
-        while (node != null) {
-            System.out.print(node.val);
+    System.out.println();
+  }
 
-            if (node.next != null) {
-                System.out.print(" -> ");
-            }
+  static class ListNode {
+    int val;
+    ListNode next;
 
-            node = node.next;
-        }
+    ListNode() {}
 
-        System.out.println();
+    ListNode( int val ) {
+
+      this.val = val;
     }
 
-    public static void main(String[] args) {
-        ListNode l1 = new ListNode(2, new ListNode(4, new ListNode(3)));
-        ListNode l2 = new ListNode(5, new ListNode(6, new ListNode(4)));
+    ListNode( int val, ListNode next ) {
 
-        ListNode result = addTwoNumbers(l1, l2);
-
-        printList(result);
+      this.val = val;
+      this.next = next;
     }
+  }
 }

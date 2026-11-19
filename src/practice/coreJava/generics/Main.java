@@ -4,41 +4,41 @@ import java.util.ArrayList;
 
 public class Main {
 
-	public static int vArgs( int i, String s, String... x ) {
+  static void main( String[] args ) {
 
-		int total = 0;
-		System.out.println("i: " + i);
-		System.out.println("s: " + s);
-		System.out.println("x:" + x);
+    Integer[] ints = { 1, 2, 3, 4, 5, 6, 7, 8 };
+    String[] strings = { "Brodi", "Leroy", "Lael", "Kira" };
 
-		for ( String str : x ) {
-			System.out.println(str);
-		}
-		total = x.length;
-		return total;
-	}
+    System.out.println( anyType( ints, new ArrayList<>() ) );
+    System.out.println( anyType( strings, new ArrayList<>() ) );
 
-	public static <T> ArrayList<T> anyType( T[] array, ArrayList<T> list ) {
+    System.out.println( vArgs( 2, "Brodi", "Leroy", "Lael", "Kira", "Phoenix" ) );
+  }
 
-		int index = 0;
+  public static <T> ArrayList<T> anyType( T[] array, ArrayList<T> list ) {
 
-		for ( T object : array ) {
-			list.add(object);
+    int index = 0;
 
-			System.out.println(++index + ": " + object);
-		}
-		return list;
-	}
+    for ( T object : array ) {
+      list.add( object );
 
-	static void main( String[] args ) {
+      System.out.println( ++index + ": " + object );
+    }
+    return list;
+  }
 
-		Integer[] ints = {1, 2, 3, 4, 5, 6, 7, 8};
-		String[] strings = {"Brodi", "Leroy", "Lael", "Kira"};
+  public static int vArgs( int i, String s, String... x ) {
 
-		System.out.println(anyType(ints, new ArrayList<>()));
-		System.out.println(anyType(strings, new ArrayList<>()));
+    int total = 0;
+    System.out.println( "i: " + i );
+    System.out.println( "s: " + s );
+    System.out.println( "x:" + x );
 
-		System.out.println(vArgs(2, "Brodi", "Leroy", "Lael", "Kira", "Phoenix"));
-	}
+    for ( String str : x ) {
+      System.out.println( str );
+    }
+    total = x.length;
+    return total;
+  }
 
 }

@@ -6,38 +6,38 @@ import java.util.stream.Collectors;
 
 public class Questions {
 
-	/* Using streams, return the first non-repeating character in the string "Swiss" */
+  /* Using streams, return the first non-repeating character in the string "Swiss" */
 
-	static char firstNonRepeatingCharacter( String s ) {
+  static char firstNonRepeatingCharacter( String s ) {
 
-		Character result = s.toLowerCase()
-				.chars()
-				.mapToObj(c -> (char) c)
-				.collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()))
-				.entrySet()
-				.stream()
-				.filter(entry -> entry.getValue() == 1L)
-				.map(entry -> entry.getKey())
-				.findFirst()
-				.orElse(null);
+    Character result = s.toLowerCase()
+                        .chars()
+                        .mapToObj( c -> ( char ) c )
+                        .collect( Collectors.groupingBy( Function.identity(), LinkedHashMap::new, Collectors.counting() ) )
+                        .entrySet()
+                        .stream()
+                        .filter( entry -> entry.getValue() == 1L )
+                        .map( entry -> entry.getKey() )
+                        .findFirst()
+                        .orElse( null );
 
-		return result;
-	}
+    return result;
+  }
 
-	static char firstNonRepeatingCharacter2( String s ) {
+  static void main( String[] args ) {
 
-		Character result = s.chars()
-				.mapToObj(c -> (char) c)
-				.filter(ch -> s.indexOf(ch) == s.lastIndexOf(ch))
-				.findFirst()
-				.orElse(null);
+    String s = "swiss";
+    System.out.println( firstNonRepeatingCharacter2( s ) );
+  }
 
-		return result;
-	}
+  static char firstNonRepeatingCharacter2( String s ) {
 
-	static void main( String[] args ) {
+    Character result = s.chars()
+                        .mapToObj( c -> ( char ) c )
+                        .filter( ch -> s.indexOf( ch ) == s.lastIndexOf( ch ) )
+                        .findFirst()
+                        .orElse( null );
 
-		String s = "swiss";
-		System.out.println(firstNonRepeatingCharacter2(s));
-	}
+    return result;
+  }
 }

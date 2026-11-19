@@ -14,38 +14,38 @@ The final sorted array should not be returned by the function, but instead be st
  */
 public class MergeSortedArray {
 
-	static void merge( int[] nums1, int m, int[] nums2, int n ) {
+  static void main( String[] args ) {
 
-		for ( Integer i : nums2 ) {
-			nums1[m] = i;
-			m++;
-		}
-		Arrays.sort(nums1);
+    int[] n1 = { 1, 2, 3, 0, 0, 0 };
+    int[] n2 = { 2, 5, 6 };
+    int n = 3, m = 3;
 
-		for ( Integer j : nums1 ) {
-			System.out.print(j + " " );
-		}
-	}
+    merge( n1, m, n2, n );
+  }
 
-	class Solution {
-		public void merge(int[] nums1, int m, int[] nums2, int n) {
+  static void merge( int[] nums1, int m, int[] nums2, int n ) {
 
-			// Why is it faster with the first array copy?
-			// It still works without it but is marginally slower (and takes more memory)
-			System.arraycopy(nums1, 0, nums1, 0, m);
-			System.arraycopy( nums2, 0, nums1, m, n);
-			Arrays.sort(nums1);
+    for ( Integer i : nums2 ) {
+      nums1[m] = i;
+      m++;
+    }
+    Arrays.sort( nums1 );
 
-		}
-	}
+    for ( Integer j : nums1 ) {
+      System.out.print( j + " " );
+    }
+  }
 
-	static void main( String[] args ) {
+  class Solution {
+    public void merge( int[] nums1, int m, int[] nums2, int n ) {
 
-		int[] n1 = {1, 2, 3, 0, 0, 0};
-		int[] n2 = {2, 5, 6};
-		int n = 3, m = 3;
+      // Why is it faster with the first array copy?
+      // It still works without it but is marginally slower (and takes more memory)
+      System.arraycopy( nums1, 0, nums1, 0, m );
+      System.arraycopy( nums2, 0, nums1, m, n );
+      Arrays.sort( nums1 );
 
-		merge(n1, m, n2, n);
-	}
+    }
+  }
 
 }

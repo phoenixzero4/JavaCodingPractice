@@ -16,30 +16,25 @@ Return k.
 
 import static java.util.Arrays.sort;
 
-public class RemoveElement
-	{
+public class RemoveElement {
 
-		static int removeElement( int[] nums, int val )
-			{
+  static void main( String[] args ) {
 
-				int result = 0;
+    int[] nums = { 3, 2, 2, 3 };
+    int val = 3;
+    int[] expectedNums = { 2, 2, 0, 0 };
 
+    int k = removeElement( nums, val );
+    sort( nums, 0, k );
+    for ( int i = 0; i < nums.length; i++ ) {
+      assert nums[i] == expectedNums[i];
+    }
+  }
 
-				return result;
-			}
+  static int removeElement( int[] nums, int val ) {
 
-		static void main( String[] args )
-			{
+    int result = 0;
 
-				int[] nums = {3, 2, 2, 3};
-				int val = 3;
-				int[] expectedNums = {2, 2, 0, 0};
-			
-				int k = removeElement(nums, val);
-				sort(nums, 0, k);
-				for ( int i = 0; i < nums.length; i++ )
-					{
-						assert nums[i] == expectedNums[i];
-					}
-			}
-	}
+    return result;
+  }
+}

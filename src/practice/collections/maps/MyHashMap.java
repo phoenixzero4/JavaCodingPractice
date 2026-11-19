@@ -4,28 +4,28 @@ import java.util.HashMap;
 
 public class MyHashMap {
 
-	static void main( String[] args ) {
+  static void main( String[] args ) {
 
-		HashMap<Integer, Transaction> map = new HashMap<>();
+    HashMap<Integer, Transaction> map = new HashMap<>();
 
-	}
+  }
 
-	class Transaction {
+  class Transaction {
 
-		double amount;
-		double balance;
-		String type;
+    double amount;
+    double balance;
+    String type;
 
-		public Transaction( double amount, String type ) {
+    public Transaction( double amount, String type ) {
 
-			this.amount = amount;
-			this.type = type;
-		}
+      this.amount = amount;
+      this.type = type;
+    }
 
-		public double getBalance() {
+    public double getBalance() {
 
-			return this.balance;
-		}
+      return this.balance;
+    }
 
-	}
+  }
 }

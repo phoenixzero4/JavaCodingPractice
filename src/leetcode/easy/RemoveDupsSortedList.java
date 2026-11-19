@@ -59,7 +59,7 @@ public class RemoveDupsSortedList {
         previous.next = current;
         previous = current;
       }
-     current = current.next;
+      current = current.next;
 
     }
     previous.next = null;

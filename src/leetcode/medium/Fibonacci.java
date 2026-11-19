@@ -1,5 +1,3 @@
-package practice.coreJava.algorithms;
-
 // TODO COMPLETE FIBONACCI ALGORITHM WITH MEMOIZATION
 public class Fibonacci {
 

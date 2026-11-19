@@ -2,69 +2,71 @@ package practice.coreJava.multithreading;
 
 class CountingNumbers implements Runnable {
 
-	private final int num;
-	private int sum = 0;
+  private final int num;
+  private int sum = 0;
 
-	CountingNumbers( int num ) {
+  CountingNumbers( int num ) {
 
-		this.num = num;
-	}
+    this.num = num;
+  }
 
-	public int getSum() {
+  public int getSum() {
 
-		return sum;
-	}
+    return sum;
+  }
 
-	@Override
-	public void run() {
+  @Override
+  public void run() {
 
-		System.out.println(Thread.currentThread().getName() + " is counting to " + num);
+    System.out.println( Thread.currentThread()
+                              .getName() + " is counting to " + num );
 
-		for ( int i = 1; i <= num; i++ ) {
-			sum += i;
-		}
-		System.out.println("The sum of the numbers counting to " + num + " is " + sum);
-	}
+    for ( int i = 1; i <= num; i++ ) {
+      sum += i;
+    }
+    System.out.println( "The sum of the numbers counting to " + num + " is " + sum );
+  }
 }
 
 class SumThread implements Runnable {
 
-	private final int sum;
+  private final int sum;
 
-	SumThread( int sumOne, int sumTwo ) {
+  SumThread( int sumOne, int sumTwo ) {
 
-		this.sum = sumOne + sumTwo;
-	}
+    this.sum = sumOne + sumTwo;
+  }
 
-	public void run() {
+  public void run() {
 
-		System.out.println(Thread.currentThread().getName() + " is combining the sums of the other threads for a total of" +
-				" " + this.sum);
-	}
+    System.out.println( Thread.currentThread()
+                              .getName() + " is combining the sums of the other threads for a total of" + " " + this.sum );
+  }
 }
 
 public class ImplementingRunnable {
 
-	static void main( String[] args ) {
+  static void main( String[] args ) {
 
-		CountingNumbers counterOne = new CountingNumbers(30);
-		CountingNumbers counterTwo = new CountingNumbers(29);
+    CountingNumbers counterOne = new CountingNumbers( 30 );
+    CountingNumbers counterTwo = new CountingNumbers( 29 );
 
-		Thread one = new Thread(counterOne, "Brodi");
-		Thread two = new Thread(counterTwo, "Kira");
+    Thread one = new Thread( counterOne, "Brodi" );
+    Thread two = new Thread( counterTwo, "Kira" );
 
-		one.start();
-		two.start();
+    one.start();
+    two.start();
 
-		try {
-			one.join();
-			two.join();
-			Thread three = new Thread(new SumThread(counterOne.getSum(), counterTwo.getSum()));
-			three.setName("Leroy");
-			three.start();
-		} catch ( InterruptedException ex ) {
-			ex.printStackTrace();
-		}
-	}
+    try {
+      one.join();
+      two.join();
+      Thread three = new Thread( new SumThread( counterOne.getSum(), counterTwo.getSum() ) );
+      three.setName( "Leroy" );
+      three.start();
+    }
+    catch ( InterruptedException ex ) {
+      ex.printStackTrace();
+    }
+  }
 }
 

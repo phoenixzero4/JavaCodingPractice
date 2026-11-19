@@ -10,7 +10,8 @@ public class ExecutorExample {
     ExecutorService executorService = Executors.newFixedThreadPool( 2 );
 
     Runnable task = () -> {
-      System.out.println( "Executing task in " + Thread.currentThread().getName() );
+      System.out.println( "Executing task in " + Thread.currentThread()
+                                                       .getName() );
     };
 
     executorService.submit( task );

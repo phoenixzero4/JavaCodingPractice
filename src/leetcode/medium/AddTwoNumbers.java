@@ -32,7 +32,7 @@ public class AddTwoNumbers {
       result = result.next;
     }
     System.out.println();
-    
+
     result = addTwoNumbers( first, second );
     printList( reverseList( result ) );
 

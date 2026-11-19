@@ -4,42 +4,37 @@ import java.util.Scanner;
 
 import static practice.SystemMethods.*;
 
-public class ValidPalindrome
-	{
+public class ValidPalindrome {
 
-		public static boolean isPalindrome( String s )
-			{
+  static void main() {
+    //	SystemMethods sm = new SystemMethods();
 
-				s = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+    Scanner in = new Scanner( System.in );
+    System.out.println( "\nEnter a string to test: " );
 
-				int i = 0, j = s.length() - 1;
-				while ( i < j )
-					{
-						if ( s.charAt(i++) != s.charAt(j--) )
-							{
-								return false;
-							}
-					}
-				return true;
-			}
+    String input = in.nextLine();
 
-		static void main()
-			{
-				//	SystemMethods sm = new SystemMethods();
+    System.out.print( MAGENTA + UNDERLINE + "Ignoring case and " + "removing non " + "alphabetic " + "characters " + RESET );
+    if ( isPalindrome( input ) ) {
+      System.out.println( BRIGHT_BLUE + BOLD + "'" + input + "'" + RESET + GREEN + " is a " + "palindrome" + RESET );
+    }
+    else {
+      System.out.println( BLUE + "'" + input + "'" + RESET + GREEN + " is NOT a " + "palindrome" );
+    }
+  }
 
-				Scanner in = new Scanner(System.in);
-				System.out.println("\nEnter a string to test: ");
+  public static boolean isPalindrome( String s ) {
 
-				String input = in.nextLine();
+    s = s.replaceAll( "[^a-zA-Z0-9]", "" )
+         .toLowerCase();
 
-				System.out.print(MAGENTA + UNDERLINE + "Ignoring case and " + "removing non " + "alphabetic " + "characters " + RESET);
-				if ( isPalindrome(input) )
-					{
-						System.out.println(BRIGHT_BLUE + BOLD + "'" + input + "'" + RESET + GREEN + " is a " + "palindrome" + RESET);
-					} else
-					{
-						System.out.println(BLUE + "'" + input + "'" + RESET + GREEN + " is NOT a " + "palindrome");
-					}
-			}
-	}
+    int i = 0, j = s.length() - 1;
+    while ( i < j ) {
+      if ( s.charAt( i++ ) != s.charAt( j-- ) ) {
+        return false;
+      }
+    }
+    return true;
+  }
+}
 

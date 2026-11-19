@@ -10,30 +10,30 @@ package leetcode.easy;
  */
 public class MajorityElement {
 
-	public static int majorityElement( int[] nums ) {
+  static void main( String[] args ) {
 
-		int possible = 0;
-		int count = 0;
+    int[] nums = { 3, 2, 3 };
+    int result = majorityElement( nums );
+    System.out.println( result );
 
-		for ( int num : nums ) {
-			if ( count == 0 ) {
-				possible = num;
-			}
-			count += (num == possible) ? 1 : -1;
-		}
+    int[] nums1 = { 2, 2, 1, 1, 1, 2, 2 };
+    int result1 = majorityElement( nums1 );
+    System.out.println( result1 );
 
-		return possible;
-	}
+  }
 
-	static void main( String[] args ) {
+  public static int majorityElement( int[] nums ) {
 
-		int[] nums = {3, 2, 3};
-		int result = majorityElement(nums);
-		System.out.println(result);
+    int possible = 0;
+    int count = 0;
 
-		int[] nums1 = {2, 2, 1, 1, 1, 2, 2};
-		int result1 = majorityElement(nums1);
-		System.out.println(result1);
-			
-	}
+    for ( int num : nums ) {
+      if ( count == 0 ) {
+        possible = num;
+      }
+      count += ( num == possible ) ? 1 : -1;
+    }
+
+    return possible;
+  }
 }

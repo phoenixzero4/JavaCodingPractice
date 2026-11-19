@@ -2,18 +2,20 @@ package leetcode.easy;
 
 public class PalindromeNumber {
 
-	public static boolean isPalindrome( int x ) {
+  static void main( String[] args ) {
 
-		String str = String.valueOf(x);
+    System.out.println( isPalindrome( -121 ) );
+  }
 
-		for ( int i = 0, j = str.length() - 1; i < j; i++, j-- ) {
-			if ( str.charAt(i) != str.charAt(j) ) return false;
-		}
-		return true;
-	}
+  public static boolean isPalindrome( int x ) {
 
-	static void main( String[] args ) {
+    String str = String.valueOf( x );
 
-		System.out.println(isPalindrome(-121));
-	}
+    for ( int i = 0, j = str.length() - 1; i < j; i++, j-- ) {
+      if ( str.charAt( i ) != str.charAt( j ) ) {
+        return false;
+      }
+    }
+    return true;
+  }
 }

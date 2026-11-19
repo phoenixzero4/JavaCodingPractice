@@ -2,23 +2,23 @@ package practice.classes;
 
 public abstract class Bird implements Animal {
 
-	String species;
-	String color;
-	int age;
+  String species;
+  String color;
+  int age;
 
-	public String eat() {
+  public String eat() {
 
-		return "I like to eat bugs";
-	}
+    return "I like to eat bugs";
+  }
 
-	public String talk() {
+  public String talk() {
 
-		return "I am a " + species + ", " + color + " in color and " + age + " years old";
-	}
+    return "I am a " + species + ", " + color + " in color and " + age + " years old";
+  }
 
-	public String fly() {
+  public String fly() {
 
-		return "I am flying";
-	}
+    return "I am flying";
+  }
 
 }
