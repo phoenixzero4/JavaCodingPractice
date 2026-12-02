@@ -1,4 +1,4 @@
-package codecademy.genericsAndCollections.interfaces;
+package codecademy.generics.interfaces;
 
 public class Main {
 

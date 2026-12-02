@@ -1,4 +1,4 @@
-package codecademy.genericsAndCollections.interfaces;
+package codecademy.generics.interfaces;
 
 /**
  * Phoenix
@@ -12,7 +12,7 @@ package codecademy.genericsAndCollections.interfaces;
 
 public interface Retriever<T> {
 
-  public abstract T retrieveData();
+  T retrieveData();
 
 }
 
