@@ -1,107 +1,172 @@
 package leetcode.easy;
 
 import java.util.LinkedList;
-import java.util.Scanner;
 
-/**
- * Phoenix 11/2/2026
- **/
-/*
-#225 Implement Stack Using Queues
-
-Implement a LIFO stack using only 2 queues.
-The stack should support all the functions of a normal stack - push, pop, top, and empty.
- */
-
-// TODO complete this when I can keep my eyes open, lol
 public class ImplementStackUsingQueues {
 
-  //  public static LinkedList<Integer> q;
-  int element;
-
-  // Todo complete this data structure
-  // leetcode - https://leetcode.com/problems/implement-stack-using-queues/description/
+  //  Queue<Integer> one = new Queue<Integer>() {
+  //    @Override
+  //    public boolean add( Integer integer ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean offer( Integer integer ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public Integer remove() {
+  //
+  //      return 0;
+  //    }
+  //
+  //    @Override
+  //    public Integer poll() {
+  //
+  //      return 0;
+  //    }
+  //
+  //    @Override
+  //    public Integer element() {
+  //
+  //      return 0;
+  //    }
+  //
+  //    @Override
+  //    public Integer peek() {
+  //
+  //      return 0;
+  //    }
+  //
+  //    @Override
+  //    public int size() {
+  //
+  //      return 0;
+  //    }
+  //
+  //    @Override
+  //    public boolean isEmpty() {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean contains( Object o ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public Iterator<Integer> iterator() {
+  //
+  //      return null;
+  //    }
+  //
+  //    @Override
+  //    public Object[] toArray() {
+  //
+  //      return new Object[0];
+  //    }
+  //
+  //    @Override
+  //    public <T> T[] toArray( T[] a ) {
+  //
+  //      return null;
+  //    }
+  //
+  //    @Override
+  //    public boolean remove( Object o ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean containsAll( Collection<?> c ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean addAll( Collection<? extends Integer> c ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean removeAll( Collection<?> c ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public boolean retainAll( Collection<?> c ) {
+  //
+  //      return false;
+  //    }
+  //
+  //    @Override
+  //    public void clear() {
+  //
+  //    }
+  //  };
 
   static void main( String[] args ) {
 
-    Scanner in = new Scanner( System.in );
+    MyStack stack = new MyStack();
+    stack.push( 9 );
+    stack.push( 7 );
+    stack.push( 5 );
+    stack.push( 2 );
+    stack.push( 1 );
 
-    for ( int i = 0; i <= 2; i++ ) {
-      // creates a stack and contains commands
-      String[] stringArray = in.nextLine()
-                               .split( " " );
+    stack.print();
 
-      // should contain integers corresponding to the commands in the StringArray
-      String[] array = in.nextLine()
-                         .split( " " );
-
-      int[] intArray = new int[array.length];
-
-      int index = 0;
-
-      for ( int k = 0; k < array.length; k++ ) {
-        String command = stringArray[k];
-
-        try {
-          int x = Integer.parseInt( array[k] );
-
-          //    MyStack<Integer> myStack = new LinkedList<>();
-
-          switch ( command ) {
-            case "push":
-              myStack.push( Integer.parseInt( array[k] ) );
-              break;
-
-          }
-          intArray[index++] = x;
-        }
-        catch ( NumberFormatException ex ) {
-          System.err.println( stringArray[k] + " is not an integer" );
-        }
-      }
-    }
   }
 
-  class MyStack<I extends Number> {
+  static class MyStack {
+
+    LinkedList<Integer> stack;
 
     public MyStack() {
 
-      new MyStack<Integer>();
-    }
+      stack = new LinkedList<>();
 
-    public MyStack( int element ) {
-
-      LinkedList<Integer> myStack = new LinkedList<Integer>();
-      myStack.addFirst( element );
     }
 
     public void push( int x ) {
 
-      LinkedList<Integer> myStack;
-      //     myStack.push( x );
+      this.stack.push( x );
     }
 
     public int pop() {
 
-      //TODO complete method pop
-      //  return myStack.();
+      return stack.getFirst();
     }
 
     public int top() {
 
-      //   return myStack.indexOf( 0 );
+      return stack.peekFirst();
     }
 
     public boolean empty() {
 
-      return myStack.isEmpty();
+      return stack.isEmpty();
     }
 
     public int size() {
 
-      return myStack.size();
+      return stack.size();
     }
 
-  }
-}
+    public void print() {
 
+      while ( !stack.isEmpty() ) {
+        System.out.println( stack.pop() );
+      }
+    }
+  }
+
+} // end class ImplementStackUsingQueues
