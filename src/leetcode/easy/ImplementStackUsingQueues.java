@@ -1,159 +1,105 @@
 package leetcode.easy;
 
-import java.util.LinkedList;
+import java.util.*;
 
 public class ImplementStackUsingQueues {
-
-  //  Queue<Integer> one = new Queue<Integer>() {
-  //    @Override
-  //    public boolean add( Integer integer ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean offer( Integer integer ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public Integer remove() {
-  //
-  //      return 0;
-  //    }
-  //
-  //    @Override
-  //    public Integer poll() {
-  //
-  //      return 0;
-  //    }
-  //
-  //    @Override
-  //    public Integer element() {
-  //
-  //      return 0;
-  //    }
-  //
-  //    @Override
-  //    public Integer peek() {
-  //
-  //      return 0;
-  //    }
-  //
-  //    @Override
-  //    public int size() {
-  //
-  //      return 0;
-  //    }
-  //
-  //    @Override
-  //    public boolean isEmpty() {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean contains( Object o ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public Iterator<Integer> iterator() {
-  //
-  //      return null;
-  //    }
-  //
-  //    @Override
-  //    public Object[] toArray() {
-  //
-  //      return new Object[0];
-  //    }
-  //
-  //    @Override
-  //    public <T> T[] toArray( T[] a ) {
-  //
-  //      return null;
-  //    }
-  //
-  //    @Override
-  //    public boolean remove( Object o ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean containsAll( Collection<?> c ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean addAll( Collection<? extends Integer> c ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean removeAll( Collection<?> c ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public boolean retainAll( Collection<?> c ) {
-  //
-  //      return false;
-  //    }
-  //
-  //    @Override
-  //    public void clear() {
-  //
-  //    }
-  //  };
 
   static void main( String[] args ) {
 
     MyStack stack = new MyStack();
-    stack.push( 9 );
-    stack.push( 7 );
-    stack.push( 5 );
-    stack.push( 2 );
-    stack.push( 1 );
 
+    // System.out.println( "Enter commands" );
+    // Scanner in = new Scanner( System.in );
+    // String string = in.nextLine();
+
+    String string = "MyStack push push top pop empty";
+    String[] stringArray = string.trim()
+                                 .split( "\\s+" );
+
+    String nums = " 1 2   ";
+    String[] intArray = nums.trim()
+                            .split( "\\s+" );
+
+    // System.out.println( "Enter numbers" );
+    // String[] nums = in.nextLine().split( " " );
+
+    ArrayList<Integer> ints = new ArrayList<>();
+    //  int[] intArray = new int[nums.length];
+
+    for ( int i = 0; i < intArray.length; i++ ) {
+      //  intArray[i] = Integer.parseInt( nums[i] );
+      try {
+        ints.add( Integer.parseInt( intArray[i] ) );
+
+      }
+      catch ( NumberFormatException ex ) {
+        System.err.println( intArray[i] );
+      }
+
+    }
+
+    int j = 0;
+    for ( String command : stringArray ) {
+
+      switch ( command ) {
+
+        case "MyStack" -> {
+          stack = new MyStack();
+          System.out.println( "Stack created" );
+        }
+
+        case "push" -> {
+          int num = Integer.parseInt( intArray[j++] );
+          stack.push( num );
+          System.out.println( "push " + num );
+        }
+
+        case "top" -> {
+          System.out.println( "top: " + stack.top() );
+        }
+
+        case "pop" -> {
+          System.out.println( "pop: " + stack.pop() );
+        }
+
+        case "empty" -> {
+          System.out.println( "empty: " + stack.empty() );
+        }
+
+        case "peek" -> {
+          System.out.println( "peek: " + stack.peek() );
+        }
+
+        case "size" -> {
+          System.out.println( "size: " + stack.size() );
+        }
+
+        case "print" -> {
+          stack.print();
+        }
+
+        default -> {
+          System.out.println( "Unknown command for stack " + command );
+        }
+      }
+    }
     stack.print();
-
+    stack.push( 3 );
+    stack.print();
   }
 
   static class MyStack {
 
-    LinkedList<Integer> stack;
+    private final LinkedList<Integer> stack;
 
     public MyStack() {
 
       stack = new LinkedList<>();
-
     }
 
     public void push( int x ) {
 
-      this.stack.push( x );
-    }
-
-    public int pop() {
-
-      return stack.getFirst();
-    }
-
-    public int top() {
-
-      return stack.peekFirst();
-    }
-
-    public boolean empty() {
-
-      return stack.isEmpty();
+      stack.push( x );
     }
 
     public int size() {
@@ -161,11 +107,83 @@ public class ImplementStackUsingQueues {
       return stack.size();
     }
 
+    public boolean empty() {
+
+      return stack.isEmpty();
+    }
+
+    public int pop() {
+
+      return stack.pop();
+    }
+
+    public int top() {
+
+      return stack.peekFirst();
+    }
+
+    public int peek() {
+
+      return stack.peek();
+    }
+
     public void print() {
 
-      while ( !stack.isEmpty() ) {
-        System.out.println( stack.pop() );
+      System.out.print( "Printing stack: " );
+      Iterator<Integer> stackIter = stack.iterator();
+
+      while ( stackIter.hasNext() ) {
+        System.out.print( stackIter.next() + " " );
       }
+      System.out.println();
+    }
+  }
+
+  static class MyStackWithOneQueue {
+
+    private final Queue<Integer> queue;
+
+    // Implementation with one queue for the 'challenge'
+    public MyStackWithOneQueue() {
+
+      queue = new ArrayDeque<>();
+
+    }
+
+    public void push( int x ) {
+
+      int size = queue.size();
+      queue.offer( x );
+
+      // reverse the queue
+      for ( int i = 0; i < queue.size(); i++ ) {
+        queue.offer( queue.remove() );
+      }
+    }
+
+    public int pop() {
+
+      return queue.remove();
+    }
+
+    public int top() {
+
+      return queue.element();
+    }
+
+    public boolean empty() {
+
+      return queue.isEmpty();
+    }
+
+    public int size() {
+
+      return queue.size();
+    }
+
+    public int peek() {
+
+      return queue.element();
     }
   }
 
