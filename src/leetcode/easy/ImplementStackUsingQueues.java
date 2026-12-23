@@ -4,11 +4,19 @@ import java.util.*;
 
 public class ImplementStackUsingQueues {
 
-  static void main( String[] args ) {
+  //String nums;
+  //static String[] stringArray;
+  //String[][] intArray;
+
+  static void main( String[] args ) throws NumberFormatException {
+
+    // TODO fix all methods and deal with 'null' cases
 
     MyStack stack = new MyStack();
 
-    // System.out.println( "Enter commands" );
+    /* Scanner for entering custom commands and lists of numbers */
+
+    // System.out.println( "Enter commands\n" );
     // Scanner in = new Scanner( System.in );
     // String string = in.nextLine();
 
@@ -16,26 +24,32 @@ public class ImplementStackUsingQueues {
     String[] stringArray = string.trim()
                                  .split( "\\s+" );
 
-    String nums = " 1 2   ";
+    String nums = "null 1 2 null null null";
     String[] intArray = nums.trim()
                             .split( "\\s+" );
 
     // System.out.println( "Enter numbers" );
-    // String[] nums = in.nextLine().split( " " );
+    // String[] ints = in.nextLine().split( " " );
 
     ArrayList<Integer> ints = new ArrayList<>();
-    //  int[] intArray = new int[nums.length];
+    //  int[] intArray = new int[intArray.length];
 
-    for ( int i = 0; i < intArray.length; i++ ) {
-      //  intArray[i] = Integer.parseInt( nums[i] );
-      try {
+    try {
+
+      for ( int i = 0; i < intArray.length; i++ ) {
+        //  intArray[i] = Integer.parseInt( ints[i] );
+        if ( intArray[i] == null ) {
+          intArray[i] = String.valueOf( 0 );
+        }
+        //int number = Integer.parseInt( intArray[i] );
+        Integer integer = Integer.parseInt( intArray[i] );
+
         ints.add( Integer.parseInt( intArray[i] ) );
 
       }
-      catch ( NumberFormatException ex ) {
-        System.err.println( intArray[i] );
-      }
-
+    }
+    catch ( NumberFormatException ex ) {
+      ex.printStackTrace();
     }
 
     int j = 0;
@@ -51,139 +65,134 @@ public class ImplementStackUsingQueues {
         case "push" -> {
           int num = Integer.parseInt( intArray[j++] );
           stack.push( num );
-          System.out.println( "push " + num );
+          System.out.print( " push " + num );
         }
 
-        case "top" -> {
-          System.out.println( "top: " + stack.top() );
-        }
+        case "top" -> System.out.print( " top: " + stack.top() );
 
-        case "pop" -> {
-          System.out.println( "pop: " + stack.pop() );
-        }
+        case "pop" -> System.out.print( " pop: " + stack.pop() );
 
-        case "empty" -> {
-          System.out.println( "empty: " + stack.empty() );
-        }
+        case "empty" -> System.out.print( " empty: " + stack.empty() );
 
-        case "peek" -> {
-          System.out.println( "peek: " + stack.peek() );
-        }
+        case "peek" -> System.out.print( " peek: " + stack.peek() );
 
-        case "size" -> {
-          System.out.println( "size: " + stack.size() );
-        }
+        case "size" -> System.out.print( " size: " + stack.size() );
 
-        case "print" -> {
-          stack.print();
-        }
+        case "print" -> stack.print();
 
-        default -> {
-          System.out.println( "Unknown command for stack " + command );
-        }
+        default -> System.out.print( "Unknown command for stack " + command );
+
       }
     }
     stack.print();
     stack.push( 3 );
     stack.print();
   }
+}
 
-  static class MyStack {
+class MyStack {
 
-    private final LinkedList<Integer> stack;
+  private final LinkedList<Integer> stack;
 
-    public MyStack() {
+  public MyStack() {
 
-      stack = new LinkedList<>();
+    stack = new LinkedList<>();
+  }
+
+  public void push( int x ) {
+
+    stack.push( x );
+  }
+
+  public int size() {
+
+    return stack.size();
+  }
+
+  public boolean empty() {
+
+    return stack.isEmpty();
+  }
+
+  public int pop() {
+
+    return stack.pop();
+  }
+
+  public int top() {
+
+    return stack.peekFirst();
+  }
+
+  public int peek() {
+
+    return stack.peek();
+  }
+
+  public void print() {
+
+    System.out.print( "Printing stack: " );
+    Iterator<Integer> stackIter = stack.iterator();
+
+    while ( stackIter.hasNext() ) {
+      System.out.print( stackIter.next() + " " );
     }
+  }
+}
 
-    public void push( int x ) {
+class StackWith1Queue {
 
-      stack.push( x );
-    }
+  private final Queue<Integer> queue;
 
-    public int size() {
+  // Implementation with one queue for the 'challenge'
+  public StackWith1Queue() {
 
-      return stack.size();
-    }
+    queue = new ArrayDeque<>();
 
-    public boolean empty() {
+  }
 
-      return stack.isEmpty();
-    }
+  public void push( int x ) {
 
-    public int pop() {
+    int size = queue.size();
+    queue.offer( x );
 
-      return stack.pop();
-    }
-
-    public int top() {
-
-      return stack.peekFirst();
-    }
-
-    public int peek() {
-
-      return stack.peek();
-    }
-
-    public void print() {
-
-      System.out.print( "Printing stack: " );
-      Iterator<Integer> stackIter = stack.iterator();
-
-      while ( stackIter.hasNext() ) {
-        System.out.print( stackIter.next() + " " );
-      }
-      System.out.println();
+    // reverse the queue
+    for ( int i = 0; i < queue.size(); i++ ) {
+      queue.offer( queue.remove() );
     }
   }
 
-  static class MyStackWithOneQueue {
+  public int pop() {
 
-    private final Queue<Integer> queue;
+    return queue.poll();
+  }
 
-    // Implementation with one queue for the 'challenge'
-    public MyStackWithOneQueue() {
+  public boolean top() {
 
-      queue = new ArrayDeque<>();
+    return queue.remove( queue.size() - 1 );
+  }
 
-    }
+  public boolean empty() {
 
-    public void push( int x ) {
+    return queue.isEmpty();
+  }
 
-      int size = queue.size();
-      queue.offer( x );
+  public int size() {
 
-      // reverse the queue
-      for ( int i = 0; i < queue.size(); i++ ) {
-        queue.offer( queue.remove() );
-      }
-    }
+    return queue.size();
+  }
 
-    public int pop() {
+  public int peek() {
 
-      return queue.remove();
-    }
+    return queue.element();
+  }
 
-    public int top() {
+  public void print() {
 
-      return queue.element();
-    }
+    Iterator<Integer> stackIter = queue.iterator();
 
-    public boolean empty() {
-
-      return queue.isEmpty();
-    }
-
-    public int size() {
-
-      return queue.size();
-    }
-
-    public int peek() {
-
-      return queue.element();
+    while ( stackIter.hasNext() ) {
+      System.out.print( stackIter.next() + " " );
     }
   }
 
