@@ -4,7 +4,8 @@ public class StackMain {
 
   void main( String[] args ) {
 
-    StackWith1Queue stack = new StackWith1Queue();
+    ImplementStackUsingQueues stackOwner = new ImplementStackUsingQueues();
+    ImplementStackUsingQueues.MyStack stack = stackOwner.new MyStack();
 
     String commands = "MyStack push push push print pop pop push push print";
     String numbers = "1 2 3 6 7";
@@ -15,17 +16,16 @@ public class StackMain {
     String[] intArray = numbers.trim()
                                .split( "\\s+" );
 
+    int[] ints = new int[numbers.length()];
+
     try {
 
       for ( int i = 0; i < intArray.length; i++ ) {
-        //  intArray[i] = Integer.parseInt( ints[i] );
-        if ( intArray[i] == null ) {
-          intArray[i] = String.valueOf( 0 );
+        if ( intArray[i] == "null" ) {
+          ints[i] = 0;
         }
-        //int number = Integer.parseInt( intArray[i] );
-        Integer integer = Integer.parseInt( intArray[i] );
-
-        // numbers.add( Integer.parseInt( intArray[i] ) );
+        int number = Integer.parseInt( intArray[i] );
+        ints[i] = number;
 
       }
     }
@@ -39,25 +39,26 @@ public class StackMain {
       switch ( command ) {
 
         case "MyStack" -> {
-          stack = new StackWith1Queue();
-          System.out.println( "Stack created " );
+          stack = stackOwner.new MyStack();
+          System.out.println( "Stack created with ArrayDeque" );
         }
 
         case "push" -> {
-          int num = Integer.parseInt( intArray[j++] );
+          int num = ints[j++];
           stack.push( num );
-          System.out.println( " push " + num );
+
+          System.out.print( "push " + num + "\n" );
         }
 
-        case "top" -> System.out.print( " top: " + stack.top() );
+        case "top" -> System.out.print( "top: " + stack.top() );
 
-        case "pop" -> System.out.print( " pop: " + stack.pop() );
+        case "pop" -> System.out.print( "pop: " + stack.pop() + "\n" );
 
-        case "empty" -> System.out.print( " empty: " + stack.empty() );
+        case "empty" -> System.out.print( "empty: " + stack.empty() );
 
-        case "peek" -> System.out.print( " peek: " + stack.peek() );
+        case "peek" -> System.out.print( "peek: " + stack.peek() );
 
-        case "size" -> System.out.print( " size: " + stack.size() );
+        case "size" -> System.out.print( "size: " + stack.size() );
 
         case "print" -> stack.print();
 
