@@ -3,6 +3,7 @@ package leetcode.medium;
 /**
  * Phoenix
  * 12/27/2026  Dec 27 2026
+ * Leetcode Medium #7 'Reverse Integer'
  */
 
 /* Given a signed 32-bit integer x, return x, with its digits reversed. If reversing x causes the
@@ -19,10 +20,14 @@ public class ReverseInteger {
     int one = 123;
     int two = -123;
     int three = -2147483412;
+    int tooBig = Integer.MAX_VALUE + 1;
+    int tooSmall = Integer.MIN_VALUE - 1;
 
     System.out.println( reverse( one ) );
     System.out.println( reverse( two ) );
     System.out.println( reverse( three ) );
+    System.out.println( reverse( tooBig ) );
+    System.out.println( reverse( tooSmall ) );
   }
 
   public static int reverse( int num ) {
@@ -38,6 +43,12 @@ public class ReverseInteger {
                                             .toString();
 
     if ( exceedsMax( reversed ) ) {
+      if ( negative ) {
+        System.err.print( "-" + reversed + " is less than " + Integer.MIN_VALUE + "\n" );
+      }
+      else {
+        System.err.print( reversed + " is greater than " + Integer.MAX_VALUE + "\n" );
+      }
       return 0;
     }
 

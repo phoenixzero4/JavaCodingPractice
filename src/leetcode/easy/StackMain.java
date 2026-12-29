@@ -10,8 +10,7 @@ public class StackMain {
     String commands = "MyStack push push push print pop pop push push print";
     String numbers = "1 2 3 6 7";
 
-    String[] stringArray = commands.trim()
-                                   .split( "\\s+" );
+    String[] stringArray = commands.trim().split( "\\s+" );
 
     String[] intArray = numbers.trim()
                                .split( "\\s+" );
