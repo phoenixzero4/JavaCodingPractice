@@ -49,7 +49,7 @@ class Result {
 }
 
 class Solution {
-  public static void main( String[] args ) {
+  static void main( String[] args ) {
 
     String sentence = "can you give me 10 bucks puff in 4.6 or 5";
     Result.typeCounter( sentence );

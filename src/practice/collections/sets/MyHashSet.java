@@ -4,7 +4,7 @@ import java.util.Iterator;
 
 public class MyHashSet {
 
-  public static void main( String[] args ) {
+  static void main( String[] args ) {
     /* HashSet - as a set, does not allow duplicate elements
      * It uses a hash table internally and implements Serializable and Cloneable interfaces.
      * It is not synchronized (thread safe) and not guaranteed to be ordered.

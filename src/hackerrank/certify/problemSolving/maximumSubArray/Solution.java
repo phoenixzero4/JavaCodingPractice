@@ -24,7 +24,7 @@ class Result {
 
       }
     }
-    currentSum = ( long ) ( evenSum + oddSum ) * ( evenSum + oddSum );
+    currentSum = ( evenSum + oddSum ) * ( evenSum + oddSum );
     System.err.println( "Current: " + currentSum );
 
     if ( currentSum >= maxSum ) {
@@ -39,18 +39,18 @@ class Result {
 
 public class Solution {
 
-  public static void main( String[] args ) throws IOException {
+  static void main( String[] args ) throws IOException {
 
     try ( BufferedReader bufferedReader = new BufferedReader( new InputStreamReader( System.in ) );
-        //       BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
-        BufferedWriter bufferedWriter = new BufferedWriter( new OutputStreamWriter( System.out ) ); ) {
+      //       BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+      BufferedWriter bufferedWriter = new BufferedWriter( new OutputStreamWriter( System.out ) ) ) {
       int numbersCount = Integer.parseInt( bufferedReader.readLine()
                                                          .trim() );
       List<Integer> numbers = readIntegers( bufferedReader, numbersCount );
 
       long result = Result.maxSubArrayValue( numbers );
 
-      bufferedWriter.write( String.valueOf( result ) );
+      bufferedWriter.write( Math.toIntExact( result ) );
       bufferedWriter.newLine();
     }
   }
